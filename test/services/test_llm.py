@@ -601,7 +601,7 @@ class TestLiteLLMProvider(unittest.TestCase):
         self.assertEqual(requesty.api_key_url, "https://app.requesty.ai/api-keys")
         self.assertEqual(requesty.model_docs_url, "https://www.requesty.ai/models")
         futureinfra = get_llm_provider("futureinfra")
-        self.assertEqual(futureinfra.default_model, "openai/gpt-4o-mini")
+        self.assertEqual(futureinfra.default_model, "openai/gpt-6-luna")
         self.assertEqual(futureinfra.default_base_url, "https://futureinfra.ai/v1/ai")
         self.assertEqual(futureinfra.adapter, "openai_compatible")
         self.assertTrue(futureinfra.requires_api_key)
@@ -736,6 +736,35 @@ class TestLiteLLMProvider(unittest.TestCase):
         self.assertEqual(
             worldrouter.model_docs_url, "https://www.worldrouter.ai/models"
         )
+        impact_relay = get_llm_provider("impact_relay")
+        self.assertEqual(impact_relay.default_model, "deepseek-v4.1-flash-free")
+        self.assertEqual(
+            impact_relay.default_base_url, "https://api.impact-relay.com/v1"
+        )
+        self.assertEqual(impact_relay.adapter, "openai_compatible")
+        self.assertTrue(impact_relay.requires_api_key)
+        self.assertEqual(impact_relay.api_key_url, "https://impact-relay.com/api-keys")
+        self.assertEqual(impact_relay.model_docs_url, "https://impact-relay.com/models")
+        brocoding = get_llm_provider("brocoding")
+        self.assertEqual(brocoding.default_model, "deepseek-v4.1-flash")
+        self.assertEqual(brocoding.default_base_url, "https://brocod.ing/v1")
+        self.assertEqual(brocoding.adapter, "openai_compatible")
+        self.assertTrue(brocoding.requires_api_key)
+        self.assertEqual(brocoding.api_key_url, "https://brocod.ing/keys")
+        self.assertEqual(brocoding.model_docs_url, "https://brocod.ing/models")
+        inference_net = get_llm_provider("inference_net")
+        self.assertEqual(inference_net.default_model, "deepseek-v4.1-flash")
+        self.assertEqual(
+            inference_net.default_base_url, "https://api.inference.net/v1"
+        )
+        self.assertEqual(inference_net.adapter, "openai_compatible")
+        self.assertTrue(inference_net.requires_api_key)
+        self.assertEqual(
+            inference_net.api_key_url, "https://inference.net/dashboard/api-keys"
+        )
+        self.assertEqual(
+            inference_net.model_docs_url, "https://inference.net/models"
+        )
         iflytek = get_llm_provider("iflytek")
         self.assertEqual(iflytek.default_model, "spark-x2.5")
         self.assertEqual(
@@ -799,9 +828,12 @@ class TestLiteLLMProvider(unittest.TestCase):
                 "minimax",
                 "mimo",
                 "iflytek",
+                "hiapi",
                 "apixo",
                 "apinebula",
                 "jalapeno",
+                "modelflare",
+                "modelgo",
                 "infistar",
                 "shengsuanyun",
                 "apimart",
@@ -829,6 +861,9 @@ class TestLiteLLMProvider(unittest.TestCase):
                 "trustedrouter",
                 "llmtr",
                 "worldrouter",
+                "impact_relay",
+                "brocoding",
+                "inference_net",
                 "ollama",
                 "claude_code",
                 "oneapi",
@@ -1413,7 +1448,7 @@ class TestLiteLLMProvider(unittest.TestCase):
         fake_litellm = types.SimpleNamespace()
 
         def _completion(**kwargs):
-            self.assertEqual(kwargs["model"], "openai/gpt-4o-mini")
+            self.assertEqual(kwargs["model"], "openai/gpt-6-luna")
             message = types.SimpleNamespace(content="default model")
             choice = types.SimpleNamespace(message=message)
             return types.SimpleNamespace(choices=[choice])

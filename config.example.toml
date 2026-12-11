@@ -93,13 +93,13 @@ tls_verify = true
 # -----------------------------------------------------------------------------
 
 # Available values: "pexels", "pixabay", "coverr", "aigei", "wavespeed",
-# "volcengine_seedance", "ofox", "metaso_minimax", "muapi", "useapi",
+# "volcengine_seedance", "ofox", "modelflare", "hiapi", "metaso_minimax", "muapi", "useapi",
 # "loomloom", "openai_image", "useapi_image", "infistar", "local".
 # "wavespeed" generates brand-new clips with WaveSpeed AI text-to-video models
 # instead of searching stock footage; generation is billed per request.
 # "loomloom" is a paid Shengsuan Cloud source and requires explicit
 # confirmation in the WebUI before each generation request.
-# "ofox" generates brand-new clips through the OFox multi-model video API
+# "ofox", "modelflare" and "hiapi" generate clips through multi-model video APIs.
 # (Seedance / Wan and other text-to-video models behind one key); generation
 # is billed per submitted clip.
 # "openai_image" generates one image per script keyword through any
@@ -376,6 +376,21 @@ infistar_video_model = "doubao-seedance-2-0-fast-260128"
 infistar_video_poll_interval = 5
 infistar_video_run_timeout = 1800
 
+# HiAPI：https://hiapi.ai/en/docs
+# LLM 地址和模型留空时使用 https://api.hiapi.sh/v1 和 deepseek-v4-flash。
+hiapi_api_key = ""
+hiapi_base_url = ""
+hiapi_model_name = ""
+# 文生视频使用 https://api.hiapi.sh/v1/tasks。视频 Key 留空时依次读取
+# HIAPI_VIDEO_API_KEY 环境变量和 hiapi_api_key。
+# 模型目录：https://hiapi.ai/en/models?type=video
+# 当前支持 seedance-2.0-mini、seedance-2.0-fast、seedance-2.0、
+# seedance-2.5/text-to-video 和 ltx-2.5-fast/text-to-video。
+hiapi_video_api_key = ""
+hiapi_video_model = "seedance-2.0-mini"
+hiapi_video_poll_interval = 5
+hiapi_video_run_timeout = 1800
+
 # Jalapeno Cloud：活动页 https://www.jalapeno-cloud.ai/MoneyPrinterTurbo
 # 模型广场 https://www.jalapeno-cloud.ai/models
 jalapeno_api_key = ""
@@ -390,6 +405,30 @@ jalapeno_video_model = "Doubao-Seedance-2-5-260628"
 jalapeno_video_resolution = "480p"
 jalapeno_video_poll_interval = 5
 jalapeno_video_run_timeout = 1800
+
+# Modelflare：项目赞助商，提供 OpenAI 兼容的 Chat Completions 接口。
+# 注册：https://modelflare.dev/sign-up?utm_source=github&utm_campaign=moneyprinterturbo
+# 文档：https://docs.modelflare.dev/zh/?utm_source=github&utm_campaign=moneyprinterturbo
+# 地址和模型留空时使用 https://modelflare.dev/v1 和 gpt-5.6-sol。
+modelflare_api_key = ""
+modelflare_base_url = ""
+modelflare_model_name = ""
+# 文生视频素材源：优先使用独立视频 Key，再读取 MODELFLARE_VIDEO_API_KEY，
+# 最后复用 modelflare_api_key。密钥需支持媒体路由，视频地址不跟随 LLM 地址。
+# 默认 Wan 3.0 Prime（720p、5 秒）。每段按平台费率计费，生成前需确认费用。
+modelflare_video_api_key = ""
+modelflare_video_base_url = ""
+modelflare_video_model = "wan3.0-video-prime"
+modelflare_video_poll_interval = 5
+modelflare_video_run_timeout = 1800
+
+# ModelGo：项目赞助商，提供 OpenAI 兼容的 Chat Completions 接口。
+# 注册：https://modelgo.ai/?utm_source=moneyprinterturbo&utm_medium=sponsorship&utm_content=readme&campaign_id=moneyprinterturbo&ad_group_id=readme
+# 文档：https://modelgo.ai/docs/quickstart/quickstart?utm_source=moneyprinterturbo&utm_medium=sponsorship&utm_content=readme&campaign_id=moneyprinterturbo&ad_group_id=readme
+# 地址和模型留空时使用 https://api.modelgo.ai/v1 和 deepseek-flash。
+modelgo_api_key = ""
+modelgo_base_url = ""
+modelgo_model_name = ""
 
 # Shengsuan Cloud, OpenAI-compatible multi-model API.
 # API docs: https://lean.shengsuanyun.com/apidocs/api/openai-api
@@ -531,6 +570,30 @@ llmtr_model_name = ""
 worldrouter_api_key = ""
 worldrouter_base_url = ""
 worldrouter_model_name = ""
+
+# Impact Relay, a prepaid OpenAI-compatible API gateway (one key for GPT, Claude, Gemini, Grok and more).
+# API key: https://impact-relay.com/api-keys
+# Model list: https://impact-relay.com/models
+# Docs: https://impact-relay.com/docs
+impact_relay_api_key = ""
+impact_relay_base_url = ""
+impact_relay_model_name = ""
+
+# Brocoding, a prepaid OpenAI-compatible API gateway (one key for Claude, GPT, Gemini, DeepSeek, GLM and more).
+# API key: https://brocod.ing/keys
+# Model list: https://brocod.ing/models
+# Docs: https://brocod.ing/docs
+brocoding_api_key = ""
+brocoding_base_url = ""
+brocoding_model_name = ""
+
+# Inference.net OpenAI-compatible inference API (DeepSeek, Kimi, GLM, Qwen, Llama, and more).
+# API key: https://inference.net/dashboard/api-keys
+# Model list: https://inference.net/models
+# Docs: https://inference.net/docs
+inference_net_api_key = ""
+inference_net_base_url = ""
+inference_net_model_name = ""
 
 # OpenAI or another OpenAI Chat Completions-compatible provider.
 # API key: https://platform.openai.com/api-keys

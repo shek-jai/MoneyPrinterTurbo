@@ -115,6 +115,8 @@ MPT_METASO_MINIMAX_API_KEY
 MPT_MUAPI_API_KEY
 MPT_USEAPI_TOKEN
 MPT_INFISTAR_VIDEO_API_KEY
+MPT_MODELFLARE_VIDEO_API_KEY
+MPT_HIAPI_VIDEO_API_KEY
 MPT_JALAPENO_VIDEO_API_KEY
 ```
 
@@ -154,6 +156,14 @@ When `INFISTAR_CHARGE_CONFIRMATION_REQUIRED` is present, explain that every
 generated Infistar clip creates a paid task. Only after the user explicitly
 confirms, rerun with `--confirm-infistar-charge`; never add this flag silently.
 Use the dedicated video key, separate from the Infistar LLM key.
+
+When `MODELFLARE_CHARGE_CONFIRMATION_REQUIRED` is present, explain that each
+Modelflare clip creates a paid task. Use `--confirm-modelflare-charge` after the
+user confirms. A media-capable video key takes priority over the Modelflare LLM key.
+
+For `--video-source hiapi`, use `--confirm-hiapi-charge` once the user confirms
+the generation charges. The video key falls back to `HIAPI_VIDEO_API_KEY` and
+then to the configured HiAPI LLM key. [HiAPI video models](https://hiapi.ai/en/models?type=video)
 
 When `JALAPENO_CHARGE_CONFIRMATION_REQUIRED` is present, explain that every
 generated Jalapeno Cloud clip creates a paid task. After the user confirms,
