@@ -1289,15 +1289,25 @@ def generate_final_videos(
         logger.info(f"\nvideo_music_requested: {video_music_requested}")
         logger.info(f"\nparams.subtitle_enabled: {params.subtitle_enabled}")
         logger.info(f"\nparams.video_music_enabled: {params.video_music_enabled}")
-        logger.info(f"\n\n## generating video: {index} => {final_video_path}")
-        bgm_mix_succeeded = _render_backend.generate_video(
-            video_path=combined_video_path,
-            audio_path=audio_file,
-            subtitle_path=subtitle_path,
-            output_file=final_video_path,
-            params=params,
-            bgm_file_override=bgm_file_override,
-        )
+        if (
+            params.bgm_type == ""
+            and video_music_requested == False
+            and params.subtitle_enabled == False
+        ): 
+            logger.info(f"\n\n## SKIP video combine: {index} => {final_video_path}")
+            final_video_path = combined_video_path
+
+        else:
+            logger.info(f"\n\n## generating video: {index} => {final_video_path}")
+            bgm_mix_succeeded = _render_backend.generate_video(
+                video_path=combined_video_path,
+                audio_path=audio_file,
+                subtitle_path=subtitle_path,
+                output_file=final_video_path,
+                params=params,
+                bgm_file_override=bgm_file_override,
+            )
+            
         if (
             video_music_provider is not None
             and bgm_file_override
