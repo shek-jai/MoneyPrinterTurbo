@@ -1285,10 +1285,6 @@ def generate_final_videos(
                 bgm_file_override = ""
                 warnings.append({"code": warning_code, "video_index": index})
 
-        logger.info(f"\n\n params.bgm_type: {params.bgm_type}")
-        logger.info(f"\nvideo_music_requested: {video_music_requested}")
-        logger.info(f"\nparams.subtitle_enabled: {params.subtitle_enabled}")
-        logger.info(f"\nparams.video_music_enabled: {params.video_music_enabled}")
         if (
             params.bgm_type == ""
             and video_music_requested == False
